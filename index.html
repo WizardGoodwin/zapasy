@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Запасы — квартира и дача</title>
+  <meta name="description" content="Учёт бытовых предметов и продуктов в квартире и на даче">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2f9e44" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#173a20" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="icons/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <h1>Запасы</h1>
+      <button id="modeChip" class="chip" type="button">…</button>
+    </header>
+
+    <div id="authCard" class="authcard" hidden>
+      <h2 id="authTitle">Вход</h2>
+      <p class="authnote" id="authNote">Войдите с тем же e-mail и паролем на телефоне и компьютере — списки будут одинаковыми.</p>
+      <form id="authForm" autocomplete="on">
+        <input type="email" id="authEmail" placeholder="E-mail" autocomplete="email" required>
+        <input type="password" id="authPass" placeholder="Пароль" autocomplete="current-password" required minlength="6">
+        <button type="submit" id="authBtn" class="btn-primary">Войти</button>
+      </form>
+      <button id="authSwitch" class="linkbtn" type="button">Создать аккаунт</button>
+      <p id="authError" class="autherror" hidden></p>
+    </div>
+
+    <div id="appView" hidden>
+      <div class="sticky">
+        <div class="tabs" id="tabs">
+          <button class="tab active" type="button" data-loc="flat">🏠 Квартира<span class="badge" hidden></span></button>
+          <button class="tab" type="button" data-loc="dacha">🏡 Дача<span class="badge" hidden></span></button>
+        </div>
+        <div class="filters" id="filters">
+          <button class="fchip active" type="button" data-filter="all">Все</button>
+          <button class="fchip" type="button" data-filter="need">Нужно купить<span class="fcount" id="needCount" hidden></span></button>
+        </div>
+      </div>
+
+      <div id="loading" class="loading" hidden>Загрузка…</div>
+
+      <section class="section" data-cat="stuff">
+        <header class="secheader"><h2>Бытовые предметы</h2><span class="seccount" hidden></span></header>
+        <ul class="list"></ul>
+        <div class="empty" hidden></div>
+        <form class="addform" data-cat="stuff" autocomplete="off">
+          <input type="text" class="addinput" placeholder="Добавить бытовой предмет…" maxlength="60">
+          <button type="submit" class="btn-add" aria-label="Добавить">＋</button>
+        </form>
+        <label class="have"><input type="checkbox" class="havecb"> <span class="havelabel"></span></label>
+      </section>
+
+      <section class="section" data-cat="food">
+        <header class="secheader"><h2>Продукты</h2><span class="seccount" hidden></span></header>
+        <ul class="list"></ul>
+        <div class="empty" hidden></div>
+        <form class="addform" data-cat="food" autocomplete="off">
+          <input type="text" class="addinput" placeholder="Добавить продукт…" maxlength="60">
+          <button type="submit" class="btn-add" aria-label="Добавить">＋</button>
+        </form>
+        <label class="have"><input type="checkbox" class="havecb"> <span class="havelabel"></span></label>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <div id="footHint" class="foothint"></div>
+      <div class="footbtns">
+        <button id="btnExport" class="linkbtn" type="button">Экспорт (резервная копия)</button>
+        <button id="btnSignout" class="linkbtn" type="button" hidden>Выйти</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="confirmBox" class="modal" hidden>
+    <div class="modalcard">
+      <div id="confirmText" class="modaltext"></div>
+      <div class="modalbtns">
+        <button id="confirmCancel" class="btn-ghost" type="button">Отмена</button>
+        <button id="confirmOk" class="btn-danger" type="button">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
